@@ -632,11 +632,11 @@ function rangeReport(
   }
   const topProdutos = Array.from(mapProd.values()).sort((a, b) => b.qtd - a.qtd);
 
-  y = sectionTitle(doc, y, "Produtos mais vendidos");
+  y = sectionTitle(doc, y, `Todos os produtos vendidos no período (${topProdutos.length})`);
   autoTable(doc, {
     startY: y,
     head: [["#", "Descrição", "Qtd", "Valor total"]],
-    body: topProdutos.slice(0, modo === "mensal" ? 30 : 20).map((r, i) => [
+    body: topProdutos.map((r, i) => [
       String(i + 1),
       r.desc,
       String(r.qtd),
