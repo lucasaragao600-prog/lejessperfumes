@@ -5,6 +5,7 @@ import { formatCurrency, type Deposito } from "@/data/mockData";
 import { useApp } from "@/context/AppContext";
 import { useAuth } from "@/context/AuthContext";
 import { chaveUnidade, useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { toast } from "sonner";
 
 
@@ -165,7 +166,7 @@ export default function Testers({ isMaster = true }: { isMaster?: boolean }) {
                         ? "border-gold-muted bg-primary/10 text-gold"
                         : "border-border bg-surface-overlay text-muted-foreground hover:text-foreground"
                     }`}>
-                    {d}
+                    {rotuloDe(d)}
                   </button>
                 ))}
               </div>
@@ -236,7 +237,7 @@ export default function Testers({ isMaster = true }: { isMaster?: boolean }) {
             <div className="grid grid-cols-4 gap-2 mt-3 border-t border-border pt-3">
               <div>
                 <p className="text-[9px] text-muted-foreground">Depósito</p>
-                <p className="text-xs font-semibold text-purple-400">{t.deposito}</p>
+                <p className="text-xs font-semibold text-purple-400">{rotuloDe(t.deposito)}</p>
               </div>
               <div>
                 <p className="text-[9px] text-muted-foreground">Quantidade</p>

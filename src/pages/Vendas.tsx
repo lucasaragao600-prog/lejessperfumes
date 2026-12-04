@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useVendasLista, useVendasResumo, agruparVendas, type FiltrosVendas } from "@/hooks/useVendasLista";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import {
   ShoppingCart, Plus, Calendar, User, FileText, CreditCard,
   Search, ArrowUpDown, Store, Trash2, X, Package, Minus, Loader2
@@ -128,7 +129,7 @@ export default function Vendas() {
       const estoqueAtual = p.estoques[itemForm.deposito as Deposito];
       const jaNoCarrinho = carrinho.filter(i => i.perfumeId === p.id && i.deposito === itemForm.deposito).reduce((a, i) => a + i.quantidade, 0);
       if (estoqueAtual < itemForm.quantidade + jaNoCarrinho) {
-        alert(`Estoque insuficiente em ${itemForm.deposito}. Disponível: ${estoqueAtual - jaNoCarrinho}`);
+        alert(`Estoque insuficiente em ${rotuloDe(itemForm.deposito)}. Disponível: ${estoqueAtual - jaNoCarrinho}`);
         return;
       }
     }
@@ -495,7 +496,7 @@ export default function Vendas() {
                   {(["Geral", ...depositos] as const).map((loja) => (
                     <button key={loja} onClick={() => setLojaRelatorio(loja as Deposito | "Geral")}
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all duration-150 ${lojaRelatorio === loja ? "bg-primary/15 text-gold border-gold-muted" : "bg-surface-overlay border-border text-muted-foreground"}`}>
-                      {loja}
+                      {rotuloDe(loja)}
                     </button>
                   ))}
                 </div>
@@ -549,7 +550,7 @@ export default function Vendas() {
                     {vendasPorLoja.map((loja) => (
                       <div key={loja.loja} className="flex justify-between items-center bg-surface-overlay rounded-xl px-3 py-2.5">
                         <div>
-                          <p className="text-xs font-medium text-foreground">{loja.loja}</p>
+                          <p className="text-xs font-medium text-foreground">{rotuloDe(loja.loja)}</p>
                           <p className="text-[10px] text-muted-foreground">{loja.qtd} vendas · {loja.itens} un.</p>
                         </div>
                         {!isVendedor && <p className="text-xs font-bold text-gold">{formatCurrency(loja.total)}</p>}
@@ -766,7 +767,7 @@ export default function Vendas() {
                   <div key={idx} className="flex items-center justify-between bg-surface-overlay rounded-xl px-3 py-2.5">
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-medium text-foreground truncate">{item.perfumeNome}</p>
-                      <p className="text-[10px] text-muted-foreground">{item.quantidade}x {formatCurrency(item.precoUnitario)} · {item.deposito}</p>
+                      <p className="text-[10px] text-muted-foreground">{item.quantidade}x {formatCurrency(item.precoUnitario)} · {rotuloDe(item.deposito)}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <p className="text-xs font-bold text-gold">{formatCurrency(item.total)}</p>
@@ -1023,7 +1024,7 @@ export default function Vendas() {
                       </div>
                       <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground">
                         <span>{formatDate(v.data)}</span>
-                        <span>{v.deposito}</span>
+                        <span>{rotuloDe(v.deposito)}</span>
                         <span>{v.quantidade}x {formatCurrency(v.precoUnitario)}</span>
                         <span>{v.vendedora}</span>
                         <span>{v.tipoPagamento}{v.bandeira && v.bandeira !== "N/A" ? ` (${v.bandeira})` : ""}</span>

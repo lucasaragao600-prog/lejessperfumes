@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { formatCurrency, formatDate, type Perfume } from "@/data/mockData";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import {
   History,
   TrendingUp,
@@ -213,7 +214,7 @@ export default function HistoricoItem({ perfume, open, onOpenChange }: Props) {
             tipo: "venda",
             data: v.created_at || v.data,
             titulo: `${v.quantidade} un. × ${formatCurrency(v.preco_unitario)} = ${formatCurrency(v.total)}`,
-            descricao: `${v.deposito}${v.vendedora ? ` · ${v.vendedora}` : ""}${v.tipo_ajuste && v.tipo_ajuste !== "Nenhum" && v.desconto ? ` · ${v.tipo_ajuste} ${formatCurrency(v.desconto)}` : ""}`,
+            descricao: `${rotuloDe(v.deposito)}${v.vendedora ? ` · ${v.vendedora}` : ""}${v.tipo_ajuste && v.tipo_ajuste !== "Nenhum" && v.desconto ? ` · ${v.tipo_ajuste} ${formatCurrency(v.desconto)}` : ""}`,
             valor: Number(v.total),
             quantidade: Number(v.quantidade),
           });

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 export type ReposicaoStatus =
   | "rascunho"
@@ -213,7 +214,7 @@ export function useReposicao() {
         rep.id,
         p.usuario,
         "Reposição criada",
-        `${p.origem} → ${p.destino} · ${p.itens.length} produto(s), ${p.itens.reduce((s, i) => s + i.quantidade, 0)} unidade(s)`
+        `${rotuloDe(p.origem)} → ${rotuloDe(p.destino)} · ${p.itens.length} produto(s), ${p.itens.reduce((s, i) => s + i.quantidade, 0)} unidade(s)`
       );
       return rep;
     },

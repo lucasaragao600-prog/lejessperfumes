@@ -1,6 +1,7 @@
 import { formatCurrency } from "@/data/mockData";
 import { useDevolucoesResumo } from "@/hooks/useDevolucoes";
 import { useFaturamentoDiario } from "@/hooks/useFaturamentoDiario";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { vendasLiquidas } from "@/lib/devolucao";
 import { useMemo, useState, useEffect } from "react";
 import { useApp } from "@/context/AppContext";
@@ -1634,7 +1635,7 @@ function FluxoCaixaTab({ concNome }: { concNome: (s: string) => string }) {
           concNome,
           data: dataDiario,
         });
-        nomeArquivo = `fluxo-caixa-diario-${loja}-${dataDiario}.pdf`;
+        nomeArquivo = `fluxo-caixa-diario-${rotuloDe(loja)}-${dataDiario}.pdf`;
       } else if (periodo === "quinzenal") {
         const { inicio, fim } = intervaloPeriodo();
         doc = gerarFluxoCaixaQuinzenal({
@@ -1647,7 +1648,7 @@ function FluxoCaixaTab({ concNome }: { concNome: (s: string) => string }) {
           dataInicio: inicio,
           dataFim: fim,
         });
-        nomeArquivo = `fluxo-caixa-quinzenal-${loja}-${mes}-Q${quinzena}.pdf`;
+        nomeArquivo = `fluxo-caixa-quinzenal-${rotuloDe(loja)}-${mes}-Q${quinzena}.pdf`;
       } else if (periodo === "personalizado") {
         const { inicio, fim } = intervaloPeriodo();
         doc = gerarFluxoCaixaPersonalizado({
@@ -1660,7 +1661,7 @@ function FluxoCaixaTab({ concNome }: { concNome: (s: string) => string }) {
           dataInicio: inicio,
           dataFim: fim,
         });
-        nomeArquivo = `fluxo-caixa-personalizado-${loja}-${inicio}-a-${fim}.pdf`;
+        nomeArquivo = `fluxo-caixa-personalizado-${rotuloDe(loja)}-${inicio}-a-${fim}.pdf`;
       } else {
         const { inicio, fim } = intervaloPeriodo();
         doc = gerarFluxoCaixaMensal({
@@ -1673,7 +1674,7 @@ function FluxoCaixaTab({ concNome }: { concNome: (s: string) => string }) {
           dataInicio: inicio,
           dataFim: fim,
         });
-        nomeArquivo = `fluxo-caixa-mensal-${loja}-${mes}.pdf`;
+        nomeArquivo = `fluxo-caixa-mensal-${rotuloDe(loja)}-${mes}.pdf`;
       }
       doc.save(nomeArquivo);
       toast.success("Relatório gerado com sucesso");
@@ -1700,7 +1701,7 @@ function FluxoCaixaTab({ concNome }: { concNome: (s: string) => string }) {
               <SelectTrigger className="bg-surface"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {lojasDisponiveis.map((l) => (
-                  <SelectItem key={l} value={l}>{l}</SelectItem>
+                  <SelectItem key={l} value={l}>{rotuloDe(l)}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

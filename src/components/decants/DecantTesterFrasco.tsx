@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useTesters } from "@/hooks/useTesters";
 import { useApp } from "@/context/AppContext";
 import { useTesterParaFrasco } from "@/hooks/useDecants";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 const num = (v: string) => (v.trim() === "" ? NaN : Number(v.replace(",", ".")));
 
@@ -17,7 +18,7 @@ export function DialogoTesterFrasco({ onClose }: { onClose: () => void }) {
   const [f, setF] = useState({ ml: "", responsavel: "", observacao: "" });
   const [chave] = useState(() => crypto.randomUUID());
   const lista = testers.filter((t) => t.quantidade > 0 &&
-    `${t.marca} ${t.perfumeNome} ${t.deposito}`.toLowerCase().includes(busca.toLowerCase()));
+    `${t.marca} ${t.perfumeNome} ${t.deposito} ${rotuloDe(t.deposito)}`.toLowerCase().includes(busca.toLowerCase()));
   const t = testers.find((x) => x.id === id);
   const vol = t ? perfumes.find((p) => p.id === t.perfumeId)?.volume : undefined;
 
@@ -43,7 +44,7 @@ export function DialogoTesterFrasco({ onClose }: { onClose: () => void }) {
           <select className="input-premium" value={id} onChange={(e) => setId(e.target.value)} size={Math.min(Math.max(lista.length, 2), 6)}>
             {isLoading && <option disabled>Carregando…</option>}
             {!isLoading && lista.length === 0 && <option disabled>Nenhum tester disponível</option>}
-            {lista.map((x) => <option key={x.id} value={x.id}>{x.marca} - {x.perfumeNome} · {x.deposito} ({x.quantidade})</option>)}
+            {lista.map((x) => <option key={x.id} value={x.id}>{x.marca} - {x.perfumeNome} · {rotuloDe(x.deposito)} ({x.quantidade})</option>)}
           </select>
           {t && (
             <div className="grid grid-cols-2 gap-3">

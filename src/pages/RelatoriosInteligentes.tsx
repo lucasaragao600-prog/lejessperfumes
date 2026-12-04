@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useVendas } from "@/hooks/useVendas";
 import { usePerfumes } from "@/hooks/usePerfumes";
 import { useCasas } from "@/hooks/useCasas";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -279,7 +280,7 @@ export default function RelatoriosInteligentes() {
   const porLoja = useMemo(() => {
     const map = new Map<string, number>();
     vendasPeriodo.forEach((v) => map.set(v.deposito, (map.get(v.deposito) || 0) + v.total));
-    return Array.from(map.entries()).map(([name, faturamento]) => ({ name, faturamento: Number(faturamento.toFixed(2)) }));
+    return Array.from(map.entries()).map(([chave, faturamento]) => ({ name: rotuloDe(chave), faturamento: Number(faturamento.toFixed(2)) }));
   }, [vendasPeriodo]);
 
   // Exportar
@@ -448,7 +449,7 @@ export default function RelatoriosInteligentes() {
           {/* Filtros multi-pill */}
           <div className="grid md:grid-cols-3 gap-3">
             <FilterMulti label="Marcas" options={marcasUnicas} selected={marcas} onChange={setMarcas} />
-            <FilterMulti label="Lojas / Depósitos" options={depositosUnicos} selected={depositos} onChange={setDepositos} />
+            <FilterMulti label="Lojas / Depósitos" options={depositosUnicos} selected={depositos} onChange={setDepositos} rotulo={rotuloDe} />
             <FilterMulti label="Tipos" options={tiposUnicos} selected={tipos} onChange={setTipos} />
           </div>
 
@@ -700,11 +701,13 @@ function FilterMulti({
   options,
   selected,
   onChange,
+  rotulo,
 }: {
   label: string;
   options: string[];
   selected: string[];
   onChange: (v: string[]) => void;
+  rotulo?: (o: string) => string;
 }) {
   return (
     <div>
@@ -720,7 +723,7 @@ function FilterMulti({
                 active ? "bg-gold/15 text-gold border border-gold/40" : "bg-surface-raised text-muted-foreground border border-transparent"
               }`}
             >
-              {o}
+              {(rotulo ?? ((o) => o))(o)}
             </button>
           );
         })}

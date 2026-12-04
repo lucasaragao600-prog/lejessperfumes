@@ -8,6 +8,7 @@ import { useReposicao, STATUS_META, TIPOS_DIVERGENCIA, type Reposicao } from "@/
 import { BarcodeScannerDialog } from "@/components/BarcodeScannerDialog";
 import ProdutoFoto from "@/components/ProdutoFoto";
 import { uploadReposicaoFoto } from "@/hooks/useReposicao";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { formatarDataHora, produtoLabel } from "@/lib/reposicaoUtils";
 
 export default function ReceberReposicao() {
@@ -123,7 +124,7 @@ export default function ReceberReposicao() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-foreground">{r.codigo}</p>
-                <p className="text-[11px] text-muted-foreground">{r.origem} → {r.destino}</p>
+                <p className="text-[11px] text-muted-foreground">{rotuloDe(r.origem)} → {rotuloDe(r.destino)}</p>
                 <p className="text-[11px] text-muted-foreground">Enviada em {formatarDataHora(r.enviado_em)}</p>
               </div>
               <span className={`text-[10px] px-2 py-1 rounded-full border ${STATUS_META[r.status]?.className}`}>
@@ -162,7 +163,7 @@ export default function ReceberReposicao() {
 
       <div className="card-premium p-4">
         <p className="text-sm font-semibold text-foreground">{rep.codigo}</p>
-        <p className="text-[11px] text-muted-foreground">Origem: {rep.origem} · Destino: {rep.destino}</p>
+        <p className="text-[11px] text-muted-foreground">Origem: {rotuloDe(rep.origem)} · Destino: {rotuloDe(rep.destino)}</p>
         <p className="text-xs text-gold mt-2">Escaneie ou informe os produtos que você recebeu.</p>
         <p className="text-[11px] text-muted-foreground mt-1">
           A quantidade enviada só aparece depois de finalizar a conferência.
@@ -286,7 +287,7 @@ function ComparacaoConferencia({ rep, comparacao, extras, onVoltar, usuario, reg
     <div className="space-y-4">
       <div className="card-premium p-4">
         <p className="text-sm font-semibold text-foreground">{rep.codigo} · Comparação</p>
-        <p className="text-[11px] text-muted-foreground">{rep.origem} → {rep.destino}</p>
+        <p className="text-[11px] text-muted-foreground">{rotuloDe(rep.origem)} → {rotuloDe(rep.destino)}</p>
       </div>
 
       <div className="card-premium p-0 overflow-hidden">

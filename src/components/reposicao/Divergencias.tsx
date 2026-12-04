@@ -6,6 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { usePermissoes } from "@/hooks/usePermissoes";
 import { useReposicao } from "@/hooks/useReposicao";
 import { formatarDataHora } from "@/lib/reposicaoUtils";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import ReposicaoFotoPreview from "@/components/ReposicaoFotoPreview";
 import ProdutoFoto from "@/components/ProdutoFoto";
 
@@ -68,7 +69,7 @@ export default function Divergencias() {
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground break-words">{d.produto_nome}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    {rep?.codigo} · {rep?.origem} → {rep?.destino}
+                    {rep?.codigo} · {rotuloDe(rep?.origem)} → {rotuloDe(rep?.destino)}
                   </p>
                 </div>
               </div>

@@ -12,6 +12,7 @@ import ParcelamentoModal from "@/components/ParcelamentoModal";
 import HistoricoItem from "@/components/HistoricoItem";
 import ProdutoEstoqueCard from "@/components/estoque/ProdutoEstoqueCard";
 import { useCasas } from "@/hooks/useCasas";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import { useUnidades } from "@/hooks/useUnidades";
@@ -261,7 +262,7 @@ export default function Estoque({ isMaster = true }: { isMaster?: boolean }) {
       "Último Custo Em": p.ultimoCustoEm || "",
       "Preço Venda": p.precoVenda,
       "Estoque Total": Object.values(p.estoques).reduce((a, b) => a + b, 0),
-      ...Object.fromEntries(depositos.map((d) => [`Estoque ${d}`, (p.estoques as Record<string, number>)[d] ?? 0])),
+      ...Object.fromEntries(depositos.map((d) => [`Estoque ${rotuloDe(d)}`, (p.estoques as Record<string, number>)[d] ?? 0])),
       "Estoque Mínimo": p.estoqueMinimo,
       NCM: p.ncm || "",
       CFOP: p.cfop || "",
@@ -431,7 +432,7 @@ export default function Estoque({ isMaster = true }: { isMaster?: boolean }) {
                   onClick={() => setFiltroUrl("loja", d)}
                   className={`pill ${depositoFiltro === d ? "pill-active" : "pill-inactive"}`}
                 >
-                  {d}
+                  {rotuloDe(d)}
                 </button>
               ))}
             </div>

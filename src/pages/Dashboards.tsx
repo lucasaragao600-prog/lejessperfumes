@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { getHojeManaus } from "@/lib/dateUtils";
 import { BarChart3, TrendingUp, Package, ShoppingCart, DollarSign } from "lucide-react";
 import { formatCurrency, type TipoPerfume } from "@/data/mockData";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { useApp } from "@/context/AppContext";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell } from "recharts";
 
@@ -240,7 +241,7 @@ export default function Dashboards() {
                     return (
                       <div key={d.dep}>
                         <div className="flex justify-between mb-1.5">
-                          <p className="text-xs text-foreground font-medium">{d.dep}</p>
+                          <p className="text-xs text-foreground font-medium">{rotuloDe(d.dep)}</p>
                           <div className="flex gap-3">
                             <p className="text-[11px] text-muted-foreground">{pct.toFixed(0)}%</p>
                             <p className="text-xs font-semibold text-gold">{formatCurrency(d.total)}</p>

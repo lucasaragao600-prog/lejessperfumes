@@ -5,6 +5,7 @@ import { formatarDataHora } from "@/lib/reposicaoUtils";
 import ReposicaoDetalhe from "./ReposicaoDetalhe";
 import type { Deposito } from "@/data/mockData";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 
 export default function ListaReposicoes({ filtroStatus }: { filtroStatus?: ReposicaoStatus[] }) {
@@ -30,7 +31,7 @@ export default function ListaReposicoes({ filtroStatus }: { filtroStatus?: Repos
       if (ate && dia > ate) return false;
       if (!q) return true;
       const produtos = itens.filter((i) => i.reposicao_id === r.id).map((i) => i.produto_nome).join(" ");
-      return `${r.codigo} ${r.origem} ${r.destino} ${r.criado_por_nome} ${r.recebido_por_nome || ""} ${produtos}`
+      return `${r.codigo} ${r.origem} ${r.destino} ${rotuloDe(r.origem)} ${rotuloDe(r.destino)} ${r.criado_por_nome} ${r.recebido_por_nome || ""} ${produtos}`
         .toLowerCase()
         .includes(q);
     });
@@ -90,7 +91,7 @@ export default function ListaReposicoes({ filtroStatus }: { filtroStatus?: Repos
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground">{r.codigo}</p>
-                  <p className="text-[11px] text-muted-foreground">{r.origem} → {r.destino}</p>
+                  <p className="text-[11px] text-muted-foreground">{rotuloDe(r.origem)} → {rotuloDe(r.destino)}</p>
                   <p className="text-[11px] text-muted-foreground mt-1">
                     {meus.length} produto(s) · {unidades} un. · {formatarDataHora(r.created_at)}
                   </p>

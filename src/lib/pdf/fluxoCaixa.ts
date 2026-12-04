@@ -4,6 +4,7 @@ import type { Venda, Perfume, Deposito } from "@/data/mockData";
 import type { VendaPagamento } from "@/hooks/useVendas";
 import type { ConfiguracaoFiscal } from "@/hooks/useNfce";
 import { renderPieChartDataUrl, type PieSlice } from "./pieChart";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 const GOLD: [number, number, number] = [201, 162, 74];
 const DARK: [number, number, number] = [30, 30, 35];
@@ -54,7 +55,7 @@ function header(
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text(`Loja: ${loja}`, 12, 17);
+  doc.text(`Loja: ${rotuloDe(loja)}`, 12, 17);
   doc.text(`Gerado em: ${agoraManaus()}`, w - 12, 17, { align: "right" });
   doc.text(periodo, w - 12, 11, { align: "right" });
 

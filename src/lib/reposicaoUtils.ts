@@ -1,5 +1,6 @@
 import type { Perfume } from "@/data/mockData";
 import type { Reposicao, ReposicaoItem } from "@/hooks/useReposicao";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 export const CATEGORIA_LABEL_PADRAO: Record<string, string> = {
   AR: "ÁRABES",
@@ -79,10 +80,10 @@ export function textoWhatsApp(
     `Reposição: ${rep.codigo}`,
     "",
     "Origem:",
-    rep.origem,
+    rotuloDe(rep.origem),
     "",
     "Destino:",
-    rep.destino,
+    rotuloDe(rep.destino),
     "",
   ];
   for (const g of grupos) {

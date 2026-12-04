@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { carregarImagens, desenharFoto } from "./imagem";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 const GOLD: [number, number, number] = [201, 162, 74];
 const DARK: [number, number, number] = [25, 25, 28];
@@ -51,7 +52,7 @@ export async function gerarVendidosPdf(opts: VendidosPdfOptions): Promise<jsPDF>
   doc.setFontSize(9);
   doc.setTextColor(220, 220, 220);
   const subParts: string[] = [`Período: ${fmtData(dInicio)} a ${fmtData(dFim)}`];
-  if (loja) subParts.push(`Loja: ${loja}`);
+  if (loja) subParts.push(`Loja: ${rotuloDe(loja)}`);
   subParts.push(ordem === "qtd" ? "Ordenado por quantidade" : "Ordenado por receita");
   subParts.push(`${itens.length} produto(s)`);
   subParts.push(new Date().toLocaleString("pt-BR", { timeZone: "America/Manaus" }));

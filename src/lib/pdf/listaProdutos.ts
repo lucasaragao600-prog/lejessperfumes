@@ -1,5 +1,6 @@
 import jsPDF from "jspdf";
 import type { Perfume } from "@/data/mockData";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 const GOLD: [number, number, number] = [201, 162, 74];
 const DARK: [number, number, number] = [25, 25, 28];
@@ -191,7 +192,7 @@ export async function gerarListaProdutosPdf(opts: ListaProdutosOptions): Promise
 
     // Estoque por unidade
     const total = Object.values(p.estoques || {}).reduce((a, b) => a + b, 0);
-    const estoqueParts = depositos.map((d) => `${d}: ${p.estoques?.[d] ?? 0}`);
+    const estoqueParts = depositos.map((d) => `${rotuloDe(d)}: ${p.estoques?.[d] ?? 0}`);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(...DARK);
     doc.setFontSize(7.6);

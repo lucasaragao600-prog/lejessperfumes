@@ -5,6 +5,7 @@ import { usePedidosLista } from "@/hooks/useVendasLista";
 import { useBuscarVendaTrocaTodas } from "@/hooks/useDevolucoes";
 import { usePermissoesTrocas } from "@/hooks/usePermissoesTrocas";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { formatCurrency } from "@/data/mockData";
 import AcoesVendaDialog, { type ModoAcaoVenda } from "./AcoesVendaDialog";
 
@@ -134,7 +135,7 @@ export default function BuscarVendaTroca({ aberto, onClose }: { aberto: boolean;
                     {g.clienteNome ? ` · ${g.clienteNome}` : ""}
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    {g.data ? g.data.split("-").reverse().join("/") : ""} · {g.deposito} · {formatCurrency(g.total)}
+                    {g.data ? g.data.split("-").reverse().join("/") : ""} · {rotuloDe(g.deposito)} · {formatCurrency(g.total)}
                   </p>
                 </div>
                 <div className="flex gap-1.5 flex-shrink-0">
@@ -170,7 +171,7 @@ export default function BuscarVendaTroca({ aberto, onClose }: { aberto: boolean;
                     {g.cliente_nome ? ` · ${g.cliente_nome}` : ""}
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    {g.data ? String(g.data).slice(0, 10).split("-").reverse().join("/") : ""} · {g.unidade_nome || g.deposito} · {formatCurrency(g.total)}
+                    {g.data ? String(g.data).slice(0, 10).split("-").reverse().join("/") : ""} · {g.unidade_nome || rotuloDe(g.deposito)} · {formatCurrency(g.total)}
                     {g.cancelada ? " · cancelada" : ""}
                   </p>
                 </div>

@@ -6,6 +6,7 @@ import PerfumeSearchSelect from "@/components/PerfumeSearchSelect";
 import { useApp } from "@/context/AppContext";
 import { formatCurrency } from "@/data/mockData";
 import { getHojeManaus } from "@/lib/dateUtils";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { useGrupoVenda, useGrupoVendaTroca, useAcoesVenda, usePrazoDevolucao } from "@/hooks/useDevolucoes";
 import {
   CONDICOES_ITEM, DESTINOS_ITEM, FORMAS_REEMBOLSO, condicaoExigeQuarentena, diferencaTroca, foraDoPrazo,
@@ -111,7 +112,7 @@ export default function AcoesVendaDialog({ grupoVenda, modo, onClose, unidadeOpe
         const r = await devolver.mutateAsync({ grupoVenda: grupo.grupoVenda, itens, motivo: motivo.trim(), forma });
         toast.success(`Devolução ${r.numero} registrada (${formatCurrency(Number(r.valor))})`);
         const f = FORMAS_REEMBOLSO.find(x => x.value === forma)?.label;
-        setResultado(() => () => imprimirComprovante({ titulo: "COMPROVANTE DE DEVOLUÇÃO", numero: r.numero, loja: grupo.deposito,
+        setResultado(() => () => imprimirComprovante({ titulo: "COMPROVANTE DE DEVOLUÇÃO", numero: r.numero, loja: rotuloDe(grupo.deposito),
           motivo: motivo.trim(), itens: itensPrint, totalDevolvido: Number(r.valor), forma: f }));
       } else {
         if (!novos.length) { toast.error("Adicione os novos produtos"); return; }
@@ -127,7 +128,7 @@ export default function AcoesVendaDialog({ grupoVenda, modo, onClose, unidadeOpe
           : await trocar.mutateAsync(payload);
         toast.success(`Troca ${r.numero} registrada`);
         const nome = (id: string) => perfumes.find(p => p.id === id)?.nome || "";
-        setResultado(() => () => imprimirComprovante({ titulo: "COMPROVANTE DE TROCA", numero: r.numero, loja: grupo.deposito, motivo: motivo.trim(),
+        setResultado(() => () => imprimirComprovante({ titulo: "COMPROVANTE DE TROCA", numero: r.numero, loja: rotuloDe(grupo.deposito), motivo: motivo.trim(),
           itens: itensPrint, totalDevolvido: Number(r.valor_devolvido),
           novos: novos.map(n => ({ nome: nome(n.produtoId), qtd: n.quantidade, valor: n.preco * n.quantidade })), totalNovo: Number(r.valor_novo),
           diferenca: Number(r.diferenca), forma: dif.aReceber > 0 ? FORMAS_REEMBOLSO.find(x => x.value === forma)?.label : pagDif }));
@@ -152,7 +153,7 @@ export default function AcoesVendaDialog({ grupoVenda, modo, onClose, unidadeOpe
         <DialogHeader>
           <DialogTitle>{titulo}</DialogTitle>
           <DialogDescription>
-            {grupo ? `${fmtData(grupo.data)} · ${grupo.deposito} · ${formatCurrency(totalVenda)}` : "Carregando venda..."}
+            {grupo ? `${fmtData(grupo.data)} · ${rotuloDe(grupo.deposito)} · ${formatCurrency(totalVenda)}` : "Carregando venda..."}
           </DialogDescription>
         </DialogHeader>
 
@@ -174,7 +175,7 @@ export default function AcoesVendaDialog({ grupoVenda, modo, onClose, unidadeOpe
             {grupo.cancelada && <p className="text-sm text-destructive">Esta venda já está cancelada.</p>}
             {entreUnidades && (
               <p className="text-xs flex items-center gap-1.5 text-gold">
-                <ArrowLeftRight size={14} /> Troca entre lojas: venda feita em {grupo.deposito}. Os itens devolvidos entram no estoque de {unidadeOperacaoNome || "esta loja"} e os novos saem daqui.
+                <ArrowLeftRight size={14} /> Troca entre lojas: venda feita em {rotuloDe(grupo.deposito)}. Os itens devolvidos entram no estoque de {unidadeOperacaoNome || "esta loja"} e os novos saem daqui.
               </p>
             )}
             {fora && modo !== "cancelar" && (

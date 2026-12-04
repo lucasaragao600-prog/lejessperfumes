@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { registrarUnidadesParaRotulo, rotuloDeUnidade } from "@/lib/rotuloUnidade";
 
 export type StatusUnidade =
   | "EM_IMPLANTACAO"
@@ -34,11 +35,7 @@ export function chaveUnidade(u: Unidade): string {
 }
 
 export function rotuloUnidade(u: Unidade): string {
-  if (u.status === "INATIVA") return `${u.nomeExibicao} — Unidade Inativa`;
-  if (u.status === "EM_TESTE") return `${u.nomeExibicao} (em teste)`;
-  if (u.status === "EM_IMPLANTACAO" || u.status === "EM_CONFIGURACAO")
-    return `${u.nomeExibicao} (em implantação)`;
-  return u.nomeExibicao;
+  return rotuloDeUnidade(u);
 }
 
 function rowToUnidade(row: any): Unidade {
@@ -75,7 +72,9 @@ export function useUnidades(options: UseUnidadesOptions = {}) {
     queryFn: async () => {
       const { data, error } = await supabase.from("unidades").select("*").order("ordem");
       if (error) throw error;
-      return (data || []).map(rowToUnidade);
+      const carregadas = (data || []).map(rowToUnidade);
+      registrarUnidadesParaRotulo(carregadas);
+      return carregadas;
     },
     staleTime: 5 * 60 * 1000,
   });

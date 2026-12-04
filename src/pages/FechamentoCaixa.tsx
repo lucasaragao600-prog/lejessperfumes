@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { vendasLiquidas } from "@/lib/devolucao";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { useState, useMemo, useEffect } from "react";
 import {
   DollarSign, ArrowDownCircle, ArrowUpCircle, X, Plus,
@@ -284,7 +285,7 @@ ${sessao.observacao ? `<div style="font-size:12px;margin:3px 0">Obs: ${sessao.ob
                   <button key={d} onClick={() => setLoja(d)}
                     className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${loja === d ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                     style={loja === d ? { background: "hsl(var(--gold))" } : { background: "hsl(var(--surface-raised))" }}>
-                    {d}
+                    {rotuloDe(d)}
                   </button>
                 ))}
               </div>

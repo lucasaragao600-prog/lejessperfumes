@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useClientes } from "@/hooks/useClientes";
 import { useApp } from "@/context/AppContext";
 import { formatCurrency } from "@/data/mockData";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { toast } from "sonner";
 import type { NfceStatus } from "@/data/mockData";
 
@@ -364,7 +365,7 @@ ${nfceSection}
                 <div key={idx} className="flex items-center justify-between py-2 px-3 rounded-lg" style={{ background: "hsl(var(--surface-raised))" }}>
                   <div>
                     <p className="text-sm font-medium text-foreground">{getCasa(item.perfumeId)} - {item.perfumeNome}</p>
-                    <p className="text-[10px] text-muted-foreground">{item.deposito} · x{item.quantidade} · {formatCurrency(item.precoUnitario)} un.</p>
+                    <p className="text-[10px] text-muted-foreground">{rotuloDe(item.deposito)} · x{item.quantidade} · {formatCurrency(item.precoUnitario)} un.</p>
                   </div>
                   <span className="text-sm font-bold text-foreground">{formatCurrency(item.total)}</span>
                 </div>

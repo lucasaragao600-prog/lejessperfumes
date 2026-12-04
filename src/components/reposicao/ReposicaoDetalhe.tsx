@@ -8,6 +8,7 @@ import { usePermissoes } from "@/hooks/usePermissoes";
 import { useReposicao, STATUS_META, type Reposicao } from "@/hooks/useReposicao";
 import { agruparPorCategoria, formatarDataHora, textoWhatsApp } from "@/lib/reposicaoUtils";
 import { gerarPdfReposicao } from "@/lib/pdf/reposicao";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import ProdutoFoto from "@/components/ProdutoFoto";
 
 export default function ReposicaoDetalhe({ reposicao, onClose }: { reposicao: Reposicao; onClose: () => void }) {
@@ -118,7 +119,7 @@ export default function ReposicaoDetalhe({ reposicao, onClose }: { reposicao: Re
         <div className="sticky top-0 z-10 bg-background border-b border-border px-4 py-3 flex items-center justify-between">
           <div>
             <p className="text-sm font-semibold text-foreground">{rep.codigo}</p>
-            <p className="text-[11px] text-muted-foreground">{rep.origem} → {rep.destino}</p>
+            <p className="text-[11px] text-muted-foreground">{rotuloDe(rep.origem)} → {rotuloDe(rep.destino)}</p>
           </div>
           <div className="flex items-center gap-2">
             <span className={`text-[10px] px-2 py-1 rounded-full border ${STATUS_META[rep.status]?.className}`}>

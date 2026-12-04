@@ -2,6 +2,7 @@ import { memo } from "react";
 import { AlertTriangle, Check, FlaskConical, History, Image, Pencil, Percent, Trash2, Archive, ArchiveRestore } from "lucide-react";
 import QuickActionMenu from "@/components/QuickActionMenu";
 import { formatCurrency } from "@/data/mockData";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import type { ItemEstoque } from "@/hooks/useEstoqueLista";
 
 interface Props {
@@ -107,7 +108,7 @@ function ProdutoEstoqueCardBase({
             const est = (p.estoques as Record<string, number>)[d] ?? 0;
             return (
               <div key={d} className="flex-1 bg-surface-overlay rounded-lg p-2 text-center">
-                <p className="text-[9px] text-muted-foreground">{d}</p>
+                <p className="text-[9px] text-muted-foreground">{rotuloDe(d)}</p>
                 <p className={`text-sm font-semibold ${est <= 0 ? "text-destructive" : "text-foreground"}`}>{est}</p>
                 {testerDeposito > 0 && (
                   <p className="text-[8px] text-purple-400 mt-0.5 flex items-center justify-center gap-0.5">

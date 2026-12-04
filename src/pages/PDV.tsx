@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { useCreditoCliente, usarCredito } from "@/hooks/useDevolucoes";
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import {
@@ -941,7 +942,7 @@ ${comprovanteData.observacao ? `<div class="sep">${dash}</div><div style="font-s
                   }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${deposito === d ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                     style={deposito === d ? { background: "hsl(var(--gold))" } : { background: "hsl(var(--surface-raised))" }}>
-                    {d}
+                    {rotuloDe(d)}
                   </button>
                 ))}
               </div>

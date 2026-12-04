@@ -7,6 +7,7 @@ import { type Perfume, type Deposito, type Movimentacao } from "@/data/mockData"
 import { getHojeManaus } from "@/lib/dateUtils";
 import { toast } from "sonner";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 
 type Acao = "Entrada" | "Saída" | "Ajuste" | "Transferência" | "Saída Tester" | "Transferência Tester";
@@ -288,7 +289,7 @@ export default function QuickActionMenu({ perfume }: Props) {
                     disabled={!!userLoja}
                   >
                     {depositos.map(d => (
-                      <option key={d} value={d}>{d} ({perfume.estoques[d]} un.)</option>
+                      <option key={d} value={d}>{rotuloDe(d)} ({perfume.estoques[d]} un.)</option>
                     ))}
                   </select>
                 </div>
@@ -305,7 +306,7 @@ export default function QuickActionMenu({ perfume }: Props) {
                     >
                       {depositos.map(d => (
                         <option key={d} value={d}>
-                          {d} ({acao === "Transferência Tester" ? getTesterQtd(d) : perfume.estoques[d]})
+                          {rotuloDe(d)} ({acao === "Transferência Tester" ? getTesterQtd(d) : perfume.estoques[d]})
                         </option>
                       ))}
                     </select>
@@ -319,7 +320,7 @@ export default function QuickActionMenu({ perfume }: Props) {
                     >
                       {depositos.map(d => (
                         <option key={d} value={d}>
-                          {d} ({acao === "Transferência Tester" ? getTesterQtd(d) : perfume.estoques[d]})
+                          {rotuloDe(d)} ({acao === "Transferência Tester" ? getTesterQtd(d) : perfume.estoques[d]})
                         </option>
                       ))}
                     </select>

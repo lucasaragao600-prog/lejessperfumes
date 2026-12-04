@@ -9,6 +9,7 @@ import ProdutoFoto from "@/components/ProdutoFoto";
 import { agruparPorCategoria, calcularReservas, categoriaLabel, produtoLabel } from "@/lib/reposicaoUtils";
 import type { Deposito, Perfume } from "@/data/mockData";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 
 interface LinhaItem {
@@ -101,7 +102,7 @@ export default function NovaReposicao({ onCriada }: { onCriada: () => void }) {
     for (const l of linhas) {
       const p = perfumes.find((x) => x.id === l.produto_id);
       if (p && l.quantidade > disponivel(p)) {
-        return toast.error(`${p.nome}: quantidade maior que o disponível em ${origem} (${disponivel(p)}).`);
+        return toast.error(`${p.nome}: quantidade maior que o disponível em ${rotuloDe(origem)} (${disponivel(p)}).`);
       }
     }
     setSalvando(true);
@@ -141,7 +142,7 @@ export default function NovaReposicao({ onCriada }: { onCriada: () => void }) {
               className="input-premium w-full bg-surface text-foreground"
             >
               {DEPOSITOS.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <option key={d} value={d}>{rotuloDe(d)}</option>
               ))}
             </select>
           </div>
@@ -153,7 +154,7 @@ export default function NovaReposicao({ onCriada }: { onCriada: () => void }) {
               className="input-premium w-full bg-surface text-foreground"
             >
               {DEPOSITOS.map((d) => (
-                <option key={d} value={d}>{d}</option>
+                <option key={d} value={d}>{rotuloDe(d)}</option>
               ))}
             </select>
           </div>
@@ -191,7 +192,7 @@ export default function NovaReposicao({ onCriada }: { onCriada: () => void }) {
                 <div className="min-w-0">
                   <p className="text-sm text-foreground">{produtoLabel(p, concentracoesConfig)}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    {categoriaLabel(p.tipo, tiposPerfumeConfig)} · disponível em {origem}: {disponivel(p)}
+                    {categoriaLabel(p.tipo, tiposPerfumeConfig)} · disponível em {rotuloDe(origem)}: {disponivel(p)}
                   </p>
                 </div>
               </button>
@@ -214,7 +215,7 @@ export default function NovaReposicao({ onCriada }: { onCriada: () => void }) {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <span className={`text-[11px] ${excede ? "text-destructive" : "text-muted-foreground"}`}>
-                    Disponível em {origem}: {p ? disponivel(p) : 0}
+                    Disponível em {rotuloDe(origem)}: {p ? disponivel(p) : 0}
                   </span>
                   <div className="flex items-center gap-2">
                     <button onClick={() => alterarQtd(item.produto_id, -1)} className="btn-secondary w-9 h-9 flex items-center justify-center">

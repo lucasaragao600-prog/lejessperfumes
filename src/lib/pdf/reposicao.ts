@@ -3,6 +3,7 @@ import autoTable from "jspdf-autotable";
 import type { Reposicao, ReposicaoItem } from "@/hooks/useReposicao";
 import { STATUS_META } from "@/hooks/useReposicao";
 import { agruparPorCategoria, formatarDataHora } from "@/lib/reposicaoUtils";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { buscarLogoEmpresa, logoPadrao } from "@/hooks/useLogoEmpresa";
 
 const GOLD: [number, number, number] = [201, 162, 74];
@@ -53,8 +54,8 @@ export async function gerarPdfReposicao(rep: Reposicao, itens: ReposicaoItem[], 
   doc.setFontSize(9);
   doc.setTextColor(...MUTED);
   const info: [string, string][] = [
-    ["Origem", rep.origem],
-    ["Destino", rep.destino],
+    ["Origem", rotuloDe(rep.origem)],
+    ["Destino", rotuloDe(rep.destino)],
     ["Situação", STATUS_META[rep.status]?.label || rep.status],
     ["Criada em", formatarDataHora(rep.created_at)],
     ["Criada por", rep.criado_por_nome || "—"],

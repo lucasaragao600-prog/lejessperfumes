@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { useReposicao } from "@/hooks/useReposicao";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 function horas(inicio?: string | null, fim?: string | null) {
   if (!inicio || !fim) return null;
@@ -49,7 +50,7 @@ export default function DashboardReposicao() {
       percentualDivergencia: itens.length ? (divergencias.length / itens.length) * 100 : 0,
       mediaConferencia: media(temposConferencia),
       mediaFinalizacao: media(temposFinalizacao),
-      porUnidade: Object.entries(porUnidade).map(([nome, valor]) => ({ nome, valor })),
+      porUnidade: Object.entries(porUnidade).map(([nome, valor]) => ({ nome: rotuloDe(nome), valor })),
       porCategoria: Object.entries(porCategoria).map(([nome, valor]) => ({ nome, valor })),
       topProdutos: Object.entries(porProduto)
         .sort((a, b) => b[1] - a[1])

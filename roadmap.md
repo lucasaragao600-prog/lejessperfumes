@@ -34,6 +34,7 @@
 - [x] Fase B: Vendedor Líder (perfil + padrão de permissões, sem custo) + custo escondido no servidor (0060/0061; teste pela API como vendedor) — aguardando aprovação
 - [x] Fase C: vendedor/líder presos à própria loja (leitura + movimento) — 0062/0063; teste pela API como vendedor da Sumaúma — aguardando aprovação
 - [x] Fase D: tela Usuários (editar perfil/loja, inativar com motivo + bloqueio de login, reativar, permissões por perfil) + 3 usuários de teste + checklist (0064) — aguardando aprovação
-- [ ] Fase E: login por PIN em terminal da loja; nenhuma senha/PIN/token em logs
+- [x] Fase E: PIN desbloqueia a tela (bloqueio automático, 5 erros bloqueia por 15 min), nenhum segredo em logs/auditoria — aguardando aprovação
 - [ ] Depois: relatório de ajustes, aprovação, alertas, contagem cega, foto, estorno
 - [x] Relatório Faturamento por dia — aba "Por dia" em Relatórios com período + loja, totais, gráfico diário, tabela e Excel (0058/0059; validado na tela com dados reais, filtro por loja conferido)
+- [x] Renomear depósito Casa → Galpão — nome de exibição no banco (unidades.nome_exibicao) e rótulo único na interface/PDFs (src/lib/rotuloUnidade.ts); chave interna "Casa" preservada em vendas, estoque e auditoria; 3 testes + PDF "fluxo-caixa-diario-Galpão-2026-12-04.pdf" conferidos

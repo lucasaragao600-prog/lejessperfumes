@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import PermissoesCargo from "@/components/reposicao/PermissoesCargo";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 interface UserItem {
   id: string;
@@ -199,7 +200,7 @@ export default function GerenciarUsuarios() {
                             : "bg-surface-overlay border-border text-muted-foreground"
                         }`}
                       >
-                        {loja}
+                        {rotuloDe(loja)}
                       </button>
                     ))}
                   </div>

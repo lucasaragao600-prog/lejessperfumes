@@ -3,6 +3,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useMovimentacoesLista } from "@/hooks/useMovimentacoes";
 import { Loader2 } from "lucide-react";
 import { getHojeManaus } from "@/lib/dateUtils";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 function formatHoraManaus(iso?: string): string {
   if (!iso) return "";
@@ -179,13 +180,13 @@ export default function Movimentacoes() {
     if (form.tipo === "Saída Tester") {
       const est = p.estoques[form.depositoOrigem as Deposito];
       if (est < form.quantidade) {
-        toast.error(`Estoque insuficiente em ${form.depositoOrigem}. Disponível: ${est}`);
+        toast.error(`Estoque insuficiente em ${rotuloDe(form.depositoOrigem)}. Disponível: ${est}`);
         return;
       }
     } else if (form.tipo === "Transferência") {
       const est = p.estoques[form.depositoOrigem as Deposito];
       if (est < form.quantidade) {
-        toast.error(`Estoque insuficiente em ${form.depositoOrigem}. Disponível: ${est}`);
+        toast.error(`Estoque insuficiente em ${rotuloDe(form.depositoOrigem)}. Disponível: ${est}`);
         return;
       }
     }
@@ -327,7 +328,7 @@ export default function Movimentacoes() {
                     {depositos.map((d) => {
                       const pf = perfumes.find((x) => x.id === form.perfumeId);
                       const qtd = pf ? pf.estoques[d] : 0;
-                      return <option key={d} value={d}>{d} ({qtd})</option>;
+                      return <option key={d} value={d}>{rotuloDe(d)} ({qtd})</option>;
                     })}
                   </select>
                 </div>
@@ -339,7 +340,7 @@ export default function Movimentacoes() {
                     {depositos.map((d) => {
                       const pf = perfumes.find((x) => x.id === form.perfumeId);
                       const qtd = pf ? pf.estoques[d] : 0;
-                      return <option key={d} value={d}>{d} ({qtd})</option>;
+                      return <option key={d} value={d}>{rotuloDe(d)} ({qtd})</option>;
                     })}
                   </select>
                 </div>
@@ -354,7 +355,7 @@ export default function Movimentacoes() {
                     {depositos.map((d) => {
                       const pf = perfumes.find((x) => x.id === form.perfumeId);
                       const qtd = pf ? pf.estoques[d] : 0;
-                      return <option key={d} value={d}>{d} ({qtd})</option>;
+                      return <option key={d} value={d}>{rotuloDe(d)} ({qtd})</option>;
                     })}
                   </select>
                 </div>
@@ -375,7 +376,7 @@ export default function Movimentacoes() {
                   {depositos.map((d) => {
                     const pf = perfumes.find((x) => x.id === form.perfumeId);
                     const qtd = pf ? pf.estoques[d] : 0;
-                    return <option key={d} value={d}>{d} ({qtd})</option>;
+                    return <option key={d} value={d}>{rotuloDe(d)} ({qtd})</option>;
                   })}
                 </select>
               </div>
@@ -384,7 +385,7 @@ export default function Movimentacoes() {
             {form.tipo === "Saída Tester" && form.perfumeId && form.depositoOrigem && (
               <div className="bg-purple-400/8 border-l-4 border border-purple-400/20 rounded-xl p-3" style={{ borderLeftColor: "rgb(192 132 252)" }}>
                 <p className="text-xs text-purple-400">
-                  ⚠️ Será baixado do estoque de <strong>{form.depositoOrigem}</strong> e adicionado ao estoque de testers.
+                  ⚠️ Será baixado do estoque de <strong>{rotuloDe(form.depositoOrigem)}</strong> e adicionado ao estoque de testers.
                 </p>
               </div>
             )}
@@ -395,7 +396,7 @@ export default function Movimentacoes() {
               return (
                 <div className="bg-blue-400/8 border-l-4 border border-blue-400/20 rounded-xl p-3" style={{ borderLeftColor: "rgb(96 165 250)" }}>
                   <p className="text-xs text-blue-400">
-                    📦 Estoque atual em <strong>{form.deposito}</strong>: <strong>{estoqueAtual}</strong> un.
+                    📦 Estoque atual em <strong>{rotuloDe(form.deposito)}</strong>: <strong>{estoqueAtual}</strong> un.
                     <br />
                     <span className="text-[10px] opacity-80">Digite a quantidade correta. Use 0 para zerar o estoque.</span>
                   </p>
@@ -459,9 +460,9 @@ export default function Movimentacoes() {
                 )}
                 <p className="text-[11px] text-muted-foreground mt-1">
                   {formatDate(m.data)} · {m.tipo}
-                  {m.tipo === "Saída Tester" && m.deposito && ` · ${m.deposito} → Tester`}
-                  {m.tipo === "Transferência" && m.depositoOrigem && ` · ${m.depositoOrigem} → ${m.depositoDestino}`}
-                  {m.tipo !== "Saída Tester" && m.tipo !== "Transferência" && m.deposito && ` · ${m.deposito}`}
+                  {m.tipo === "Saída Tester" && m.deposito && ` · ${rotuloDe(m.deposito)} → Tester`}
+                  {m.tipo === "Transferência" && m.depositoOrigem && ` · ${rotuloDe(m.depositoOrigem)} → ${rotuloDe(m.depositoDestino)}`}
+                  {m.tipo !== "Saída Tester" && m.tipo !== "Transferência" && m.deposito && ` · ${rotuloDe(m.deposito)}`}
                 </p>
                 {m.observacao && (
                   <p className="text-[11px] text-muted-foreground italic mt-0.5">"{m.observacao}"</p>
@@ -513,7 +514,7 @@ export default function Movimentacoes() {
             <div className="space-y-4">
               <div className="rounded-xl border border-blue-400/20 bg-blue-400/8 p-4 space-y-1.5">
                 <p className="text-sm font-medium text-foreground">{ajusteModal.perfumeNome}</p>
-                <p className="text-xs text-muted-foreground">Depósito: <strong className="text-foreground">{ajusteModal.deposito}</strong></p>
+                <p className="text-xs text-muted-foreground">Depósito: <strong className="text-foreground">{rotuloDe(ajusteModal.deposito)}</strong></p>
                 <div className="grid grid-cols-3 gap-2 pt-2">
                   <div className="text-center">
                     <p className="text-[10px] text-muted-foreground uppercase">Atual</p>

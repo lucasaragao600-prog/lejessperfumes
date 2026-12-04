@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import type { Perfume } from "@/data/mockData";
 import { urlToDataUrl } from "./imagem";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 
 const GOLD: [number, number, number] = [201, 162, 74];
 const DARK: [number, number, number] = [25, 25, 28];
@@ -45,7 +46,7 @@ export async function gerarProdutosProblematicosPdf(
   doc.setFontSize(9);
   doc.setTextColor(220, 220, 220);
   const subParts: string[] = [];
-  if (loja) subParts.push(`Loja: ${loja}`);
+  if (loja) subParts.push(`Loja: ${rotuloDe(loja)}`);
   if (diasMinimoSemVenda != null) subParts.push(`A partir de ${diasMinimoSemVenda}d sem venda`);
   subParts.push(`${itens.length} produto(s)`);
   subParts.push(

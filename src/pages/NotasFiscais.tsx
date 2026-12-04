@@ -9,6 +9,7 @@ import FiscalCostCalculator, { type FiscalBreakdown } from "@/components/FiscalC
 import { formatCurrency, formatDate, type Deposito } from "@/data/mockData";
 import { processarXmlNFe } from "@/lib/nfeXmlParser";
 import { useUnidades } from "@/hooks/useUnidades";
+import { rotuloDe } from "@/lib/rotuloUnidade";
 import { toast } from "sonner";
 
 type SubTab = "pendentes" | "conciliadas" | "canceladas";
@@ -348,7 +349,7 @@ export default function NotasFiscais() {
                   onChange={(e) => setManualForm({ ...manualForm, deposito: e.target.value as Deposito })}
                   className="input-premium px-3 py-2.5 text-sm">
                   {unidadesEstoqueNomes.map((d) => (
-                    <option key={d} value={d}>{d}</option>
+                    <option key={d} value={d}>{rotuloDe(d)}</option>
                   ))}
                 </select>
               </div>
@@ -472,7 +473,7 @@ export default function NotasFiscais() {
                 <select value={depositoDestino} onChange={(e) => setDepositoDestino(e.target.value)}
                   className="input-premium px-3 py-2.5 text-sm">
                   {unidadesEstoqueNomes.map((d) => (
-                    <option key={d} value={d}>{d}</option>
+                    <option key={d} value={d}>{rotuloDe(d)}</option>
                   ))}
                 </select>
               </div>
