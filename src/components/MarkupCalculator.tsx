@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useMarkupConfig, MARKUP_PADRAO } from "@/hooks/useMarkupConfig";
 import { Calculator, ChevronDown, ChevronUp } from "lucide-react";
 
 interface Props {
@@ -9,15 +10,25 @@ interface Props {
 
 export default function MarkupCalculator({ custo, precoVenda, onPrecoChange }: Props) {
   const [showMarkup, setShowMarkup] = useState(false);
-  const [impostos, setImpostos] = useState("6");
-  const [taxaCartao, setTaxaCartao] = useState("3.5");
-  const [margemLiquida, setMargemLiquida] = useState("32");
-  const [rateioOperacional, setRateioOperacional] = useState("20");
-  const [fretePadrao, setFretePadrao] = useState("0");
-  const [embalagemPadrao, setEmbalagemPadrao] = useState("0");
-  const [ajustePsicologico, setAjustePsicologico] = useState(true);
-  const [centavosFinal, setCentavosFinal] = useState("0.90");
-  const [digitoFinal, setDigitoFinal] = useState("9");
+  const { data: cfg } = useMarkupConfig();
+  const d = MARKUP_PADRAO;
+  const [impostos, setImpostos] = useState(String(d.impostos));
+  const [taxaCartao, setTaxaCartao] = useState(String(d.taxaCartao));
+  const [margemLiquida, setMargemLiquida] = useState(String(d.margemLiquida));
+  const [rateioOperacional, setRateioOperacional] = useState(String(d.rateioOperacional));
+  const [fretePadrao, setFretePadrao] = useState(String(d.frete));
+  const [embalagemPadrao, setEmbalagemPadrao] = useState(String(d.embalagem));
+  const [ajustePsicologico, setAjustePsicologico] = useState(d.ajustePsicologico);
+  const [centavosFinal, setCentavosFinal] = useState(d.centavosFinal.toFixed(2));
+  const [digitoFinal, setDigitoFinal] = useState(String(d.digitoFinal));
+  useEffect(() => {
+    if (!cfg) return;
+    setImpostos(String(cfg.impostos)); setTaxaCartao(String(cfg.taxaCartao));
+    setMargemLiquida(String(cfg.margemLiquida)); setRateioOperacional(String(cfg.rateioOperacional));
+    setFretePadrao(String(cfg.frete)); setEmbalagemPadrao(String(cfg.embalagem));
+    setAjustePsicologico(cfg.ajustePsicologico); setCentavosFinal(cfg.centavosFinal.toFixed(2));
+    setDigitoFinal(String(cfg.digitoFinal));
+  }, [cfg]);
 
   const cenarios = [
     { nome: "Cautela (1,8x)", mult: 1.8 },

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import NtRetroativas from "@/components/transferencias/NtRetroativas";
+import MarkupConfiguracao from "@/components/MarkupConfiguracao";
 import NtConfiguracao from "@/components/transferencias/NtConfiguracao";
 import ConfiguracaoFiscalProdutos from "@/components/fiscal/ConfiguracaoFiscalProdutos";
 import { Settings, Plus, Trash2, RotateCcw, Loader2, Upload, X, ShieldCheck, ShieldAlert } from "lucide-react";
@@ -274,6 +275,7 @@ export default function Configuracoes() {
       <div className="px-4 space-y-5">
         {isMasterIA && <ConfiguracaoFiscalProdutos />}
         {isMasterIA && <PerfilOlfativoLote />}
+        {isMasterIA && <MarkupConfiguracao />}
         {isMasterIA && <NtConfiguracao />}
         {isMasterIA && <NtRetroativas />}
         {/* Dados da Empresa */}
