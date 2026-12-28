@@ -470,6 +470,20 @@
       "when": 1795090879995,
       "tag": "0066_pin_desbloqueio_sessao",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798488323999,
+      "tag": "0067_visibilidade_financeira_por_usuario",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798488360240,
+      "tag": "0068_financeiro_controle_central",
+      "breakpoints": true
     }
   ]
 }

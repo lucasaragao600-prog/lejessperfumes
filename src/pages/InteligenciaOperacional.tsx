@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useApp } from "@/context/AppContext";
+import { useFinanceiro } from "@/hooks/useFinanceiro";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -397,6 +398,7 @@ function ExecutivoTab({
 }: {
   kpis: any; variacaoReceita: number; variacaoLucro: number; analise: any[]; sugestoes: any[];
 }) {
+  const fin = useFinanceiro();
   const topVendidos = [...analise].filter((x) => x.qtdVendida > 0).sort((a, b) => b.qtdVendida - a.qtdVendida).slice(0, 5);
   const topLucrativos = [...analise].filter((x) => x.lucroReal > 0).sort((a, b) => b.lucroReal - a.lucroReal).slice(0, 5);
   const parados = [...analise].filter((x) => (x.diasSemVenda === null || x.diasSemVenda > 30) && x.estoqueAtual > 0).slice(0, 5);
@@ -411,9 +413,9 @@ function ExecutivoTab({
         <KpiCardLarge icon={<TrendingUp size={16} />} label="Faturamento" value={fmtBRL(kpis.totalReceita)} delta={variacaoReceita} accent="success" />
         <KpiCardLarge icon={<Wallet size={16} />} label="Lucro real" value={fmtBRL(kpis.totalLucro)} delta={variacaoLucro} accent="gold" />
         <KpiCardLarge icon={<Sparkles size={16} />} label="Margem média" value={fmtPct(kpis.margemMedia)} accent="gold" />
-        <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (custo)" value={fmtBRL(kpis.totalEstoqueCusto)} accent="muted" />
+        {fin.visivel && <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (custo)" value={fmtBRL(kpis.totalEstoqueCusto)} accent="muted" />}
         <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (venda)" value={fmtBRL(kpis.totalEstoqueVenda)} accent="muted" />
-        <KpiCardLarge icon={<AlertTriangle size={16} />} label="Parado em estoque" value={fmtBRL(kpis.valorParado)} accent="destructive" />
+        {fin.visivel && <KpiCardLarge icon={<AlertTriangle size={16} />} label="Parado em estoque" value={fmtBRL(kpis.valorParado)} accent="destructive" />}
       </div>
 
       {/* Top produtos */}
@@ -855,6 +857,7 @@ function AlertasTab({
 function CompraTab({
   sugestoes, diasReposicao, setDiasReposicao,
 }: { sugestoes: any[]; diasReposicao: number; setDiasReposicao: (n: number) => void }) {
+  const fin = useFinanceiro();
   const [ajustes, setAjustes] = useState<Record<string, number>>({});
   const [filtroPrior, setFiltroPrior] = useState<"todas" | "urgente" | "moderado" | "baixo">("todas");
 
@@ -942,10 +945,12 @@ function CompraTab({
           <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">Unidades</p>
           <p className="text-2xl font-display font-semibold text-gold">{totalUnidades}</p>
         </Card>
+        {fin.visivel && (
         <Card className="p-4 bg-card border-border">
           <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">Investimento estimado</p>
           <p className="text-2xl font-display font-semibold text-success">{fmtBRL(totalCusto)}</p>
         </Card>
+        )}
       </div>
 
       {filtradas.length === 0 ? (

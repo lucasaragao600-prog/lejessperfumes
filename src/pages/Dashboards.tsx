@@ -4,6 +4,7 @@ import { BarChart3, TrendingUp, Package, ShoppingCart, DollarSign } from "lucide
 import { formatCurrency, type TipoPerfume } from "@/data/mockData";
 import { rotuloDe } from "@/lib/rotuloUnidade";
 import { useApp } from "@/context/AppContext";
+import { useFinanceiro } from "@/hooks/useFinanceiro";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell } from "recharts";
 
 const GOLD = "hsl(43, 74%, 49%)";
@@ -11,6 +12,7 @@ const GOLD_DIM = "hsl(43, 50%, 38%)";
 
 export default function Dashboards() {
   const { vendas, perfumes, tiposPerfumeConfig } = useApp();
+  const fin = useFinanceiro();
   const [segmento, setSegmento] = useState<string>("geral");
 
   const SEGMENTOS = useMemo(() => [
@@ -107,7 +109,7 @@ export default function Dashboards() {
             { label: "Faturado hoje", value: formatCurrency(totalHoje), icon: TrendingUp, sub: hoje.split("-").reverse().join("/") },
             { label: "Total histórico", value: formatCurrency(totalGeral), icon: ShoppingCart, sub: `${vendas.length} vendas` },
             { label: "Estoque (venda)", value: formatCurrency(totalEstoqueVenda), icon: Package, sub: `${perfumes.length} produtos` },
-            { label: "Estoque (custo)", value: formatCurrency(totalEstoqueCusto), icon: DollarSign, sub: "valor investido" },
+            ...(fin.visivel ? [{ label: "Estoque (custo)", value: formatCurrency(totalEstoqueCusto), icon: DollarSign, sub: "valor investido" }] : []),
             { label: "Ticket médio", value: formatCurrency(totalGeral / (vendas.length || 1)), icon: BarChart3, sub: "por venda" },
           ].map(({ label, value, icon: Icon, sub }) => (
             <div key={label} className="kpi-card">

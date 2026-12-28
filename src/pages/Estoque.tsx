@@ -13,6 +13,8 @@ import HistoricoItem from "@/components/HistoricoItem";
 import ProdutoEstoqueCard from "@/components/estoque/ProdutoEstoqueCard";
 import { useCasas } from "@/hooks/useCasas";
 import { rotuloDe } from "@/lib/rotuloUnidade";
+import ControleFinanceiro from "@/components/ControleFinanceiro";
+import { useFinanceiro } from "@/hooks/useFinanceiro";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import { useUnidades } from "@/hooks/useUnidades";
@@ -23,6 +25,7 @@ import { buscarEstoque, depositosDoFiltro, useEstoqueLista, useEstoqueResumo, ty
 const LIMITE_TODOS = 2000;
 
 export default function Estoque({ isMaster = true }: { isMaster?: boolean }) {
+  const fin = useFinanceiro();
   const { nomes: depositos, rotulo: rotuloUnidade } = useUnidades({ contexto: "operacional" });
   const { tiposPerfumeConfig, concentracoesConfig, excluirPerfume } = useApp();
   const { casas } = useCasas();
@@ -537,12 +540,15 @@ export default function Estoque({ isMaster = true }: { isMaster?: boolean }) {
       )}
 
       {/* Value cards - master only */}
+      {isMaster && fin.gerencia && (
+        <div className="px-4 mb-2 flex justify-end"><ControleFinanceiro /></div>
+      )}
       {isMaster && (
-        <div className="px-4 mb-5 grid grid-cols-3 gap-2">
+        <div className={`px-4 mb-5 grid gap-2 ${fin.visivel ? "grid-cols-3" : "grid-cols-1"}`}>
           {[
-            { label: "Custo", value: resumo.custo, cls: "text-muted-foreground" },
+            ...(fin.visivel ? [{ label: "Custo", value: resumo.custo, cls: "text-muted-foreground" }] : []),
             { label: "Venda", value: resumo.venda, cls: "text-gold" },
-            { label: "Lucro pot.", value: resumo.venda - resumo.custo, cls: "text-success" },
+            ...(fin.visivel ? [{ label: "Lucro pot.", value: resumo.venda - resumo.custo, cls: "text-success" }] : []),
           ].map(({ label, value, cls }) => (
             <div key={label} className="kpi-card p-3">
               <p className="text-[10px] text-muted-foreground mb-1.5">{label}</p>

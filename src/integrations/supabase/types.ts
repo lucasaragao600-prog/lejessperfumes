@@ -5276,6 +5276,34 @@ export type Database = {
         }
         Relationships: []
       }
+      usuario_financeiro: {
+        Row: {
+          created_at: string
+          gerencia: boolean
+          pode_alternar: boolean
+          updated_at: string
+          user_id: string
+          visivel: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gerencia?: boolean
+          pode_alternar?: boolean
+          updated_at?: string
+          user_id: string
+          visivel?: boolean
+        }
+        Update: {
+          created_at?: string
+          gerencia?: boolean
+          pode_alternar?: boolean
+          updated_at?: string
+          user_id?: string
+          visivel?: boolean
+        }
+        Relationships: []
+      }
       usuario_pins: {
         Row: {
           atualizado_em: string
@@ -5856,6 +5884,7 @@ export type Database = {
         }
       }
       fn__ver_custos: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fn__ver_financeiro: { Args: Record<PropertyKey, never>; Returns: boolean }
       fn_ajustar_saldo: {
         Args: {
           p_modo?: string
@@ -6332,6 +6361,12 @@ export type Database = {
           qtd: number
         }[]
       }
+      fn_financeiro_alternar: { Args: { p_visivel: boolean }; Returns: Json }
+      fn_financeiro_definir: {
+        Args: { p_user_id: string; p_visivel: boolean }
+        Returns: Json
+      }
+      fn_financeiro_status: { Args: Record<PropertyKey, never>; Returns: Json }
       fn_fiscal_status: { Args: { r: Json }; Returns: Json }
       fn_grupo_venda_troca: {
         Args: { p_grupo_venda: string; p_unidade_operacao: string }
