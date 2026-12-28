@@ -40,4 +40,5 @@
 - [x] Renomear depósito Casa → Galpão — nome de exibição no banco (unidades.nome_exibicao) e rótulo único na interface/PDFs (src/lib/rotuloUnidade.ts); chave interna "Casa" preservada em vendas, estoque e auditoria; 3 testes + PDF "fluxo-caixa-diario-Galpão-2026-12-04.pdf" conferidos
 - [x] Conferir calculadora de markup — cenário do print validado (custo R$ 213,52 e somente 15% de imposto = R$ 251,20, sem margem); cadastro passou a reutilizar a calculadora configurável da edição, padrões e botão Usar validados na tela; 81 testes aprovados, sem migração
 - [x] Esconder totais de investimento/lucro (0067/0068): só Kennedy e Lucas veem; Lucas controla o próprio acesso e o do novedois; Estoque, Dashboard e Inteligência — aguardando aprovação
-- [ ] Próxima fase: inativar automaticamente produto há muito tempo sem estoque (prazo configurável, padrão 180 dias) — aguardando aprovação da fase anterior
+- [x] Esconder também o total de venda do estoque (0069) junto com investimento/lucro
+- [x] Inativação automática de produto sem estoque (0070/0071): prazo nas Configurações (padrão 180 dias, 30–3650), conferência diária às 03:14 de Manaus + botão "Inativar agora"; testado pela API e na tela; inativação real ainda não ocorreu (nenhum produto passou do prazo) — aguardando aprovação

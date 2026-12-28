@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import NtRetroativas from "@/components/transferencias/NtRetroativas";
 import MarkupConfiguracao from "@/components/MarkupConfiguracao";
+import InativacaoAutomatica from "@/components/InativacaoAutomatica";
 import NtConfiguracao from "@/components/transferencias/NtConfiguracao";
 import ConfiguracaoFiscalProdutos from "@/components/fiscal/ConfiguracaoFiscalProdutos";
 import { Settings, Plus, Trash2, RotateCcw, Loader2, Upload, X, ShieldCheck, ShieldAlert } from "lucide-react";
@@ -276,6 +277,7 @@ export default function Configuracoes() {
         {isMasterIA && <ConfiguracaoFiscalProdutos />}
         {isMasterIA && <PerfilOlfativoLote />}
         {isMasterIA && <MarkupConfiguracao />}
+        {isMasterIA && <InativacaoAutomatica />}
         {isMasterIA && <NtConfiguracao />}
         {isMasterIA && <NtRetroativas />}
         {/* Dados da Empresa */}

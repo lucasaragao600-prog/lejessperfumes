@@ -491,6 +491,20 @@
       "when": 1798488602078,
       "tag": "0069_estoque_resumo_venda_restrita",
       "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1798489098631,
+      "tag": "0070_inativacao_automatica_sem_estoque",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798489143124,
+      "tag": "0071_habilitar_agendador_diario",
+      "breakpoints": true
     }
   ]
 }

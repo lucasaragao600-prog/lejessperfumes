@@ -4071,6 +4071,7 @@ export type Database = {
           notas_saida: string
           perfil_olfativo: string
           preco_venda: number
+          reativado_em: string | null
           tamanho: string
           tipo: string
           ultimo_custo_em: string | null
@@ -4108,6 +4109,7 @@ export type Database = {
           notas_saida?: string
           perfil_olfativo?: string
           preco_venda?: number
+          reativado_em?: string | null
           tamanho: string
           tipo: string
           ultimo_custo_em?: string | null
@@ -4144,6 +4146,7 @@ export type Database = {
           notas_saida?: string
           perfil_olfativo?: string
           preco_venda?: number
+          reativado_em?: string | null
           tamanho?: string
           tipo?: string
           ultimo_custo_em?: string | null
@@ -5783,6 +5786,11 @@ export type Database = {
       fn__fiscal_pode: { Args: Record<PropertyKey, never>; Returns: boolean }
       fn__fmt_ml: { Args: { _v: number }; Returns: string }
       fn__hoje_manaus: { Args: Record<PropertyKey, never>; Returns: string }
+      fn__inativacao_cfg: { Args: Record<PropertyKey, never>; Returns: Json }
+      fn__inativar_ociosos: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       fn__masters_ativos: { Args: Record<PropertyKey, never>; Returns: number }
       fn__nome_usuario:
         | { Args: Record<PropertyKey, never>; Returns: string }
@@ -5835,6 +5843,14 @@ export type Database = {
       fn__pode: {
         Args: { _perm: string; _unidade_id: string }
         Returns: boolean
+      }
+      fn__produtos_ociosos: {
+        Args: { p_dias: number }
+        Returns: {
+          nome: string
+          produto_id: string
+          sem_estoque_desde: string
+        }[]
       }
       fn__reposicao_unidades: {
         Args: {
@@ -6413,6 +6429,15 @@ export type Database = {
         Args: { p_id: string }
         Returns: number
       }
+      fn_inativacao_config_salvar: {
+        Args: { p_ativo: boolean; p_dias: number }
+        Returns: Json
+      }
+      fn_inativacao_executar: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      fn_inativacao_status: { Args: Record<PropertyKey, never>; Returns: Json }
       fn_movimentacoes_listar: {
         Args: { p: Json; p_limit?: number; p_offset?: number }
         Returns: Json
