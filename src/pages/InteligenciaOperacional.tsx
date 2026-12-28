@@ -414,7 +414,7 @@ function ExecutivoTab({
         <KpiCardLarge icon={<Wallet size={16} />} label="Lucro real" value={fmtBRL(kpis.totalLucro)} delta={variacaoLucro} accent="gold" />
         <KpiCardLarge icon={<Sparkles size={16} />} label="Margem média" value={fmtPct(kpis.margemMedia)} accent="gold" />
         {fin.visivel && <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (custo)" value={fmtBRL(kpis.totalEstoqueCusto)} accent="muted" />}
-        <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (venda)" value={fmtBRL(kpis.totalEstoqueVenda)} accent="muted" />
+        {fin.visivel && <KpiCardLarge icon={<PackageSearch size={16} />} label="Estoque (venda)" value={fmtBRL(kpis.totalEstoqueVenda)} accent="muted" />}
         {fin.visivel && <KpiCardLarge icon={<AlertTriangle size={16} />} label="Parado em estoque" value={fmtBRL(kpis.valorParado)} accent="destructive" />}
       </div>
 

@@ -108,7 +108,7 @@ export default function Dashboards() {
           {[
             { label: "Faturado hoje", value: formatCurrency(totalHoje), icon: TrendingUp, sub: hoje.split("-").reverse().join("/") },
             { label: "Total histórico", value: formatCurrency(totalGeral), icon: ShoppingCart, sub: `${vendas.length} vendas` },
-            { label: "Estoque (venda)", value: formatCurrency(totalEstoqueVenda), icon: Package, sub: `${perfumes.length} produtos` },
+            ...(fin.visivel ? [{ label: "Estoque (venda)", value: formatCurrency(totalEstoqueVenda), icon: Package, sub: `${perfumes.length} produtos` }] : []),
             ...(fin.visivel ? [{ label: "Estoque (custo)", value: formatCurrency(totalEstoqueCusto), icon: DollarSign, sub: "valor investido" }] : []),
             { label: "Ticket médio", value: formatCurrency(totalGeral / (vendas.length || 1)), icon: BarChart3, sub: "por venda" },
           ].map(({ label, value, icon: Icon, sub }) => (

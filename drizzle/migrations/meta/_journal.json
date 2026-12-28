@@ -484,6 +484,13 @@
       "when": 1798488360240,
       "tag": "0068_financeiro_controle_central",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798488602078,
+      "tag": "0069_estoque_resumo_venda_restrita",
+      "breakpoints": true
     }
   ]
 }
